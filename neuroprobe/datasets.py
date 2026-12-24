@@ -37,7 +37,7 @@ all_tasks = single_float_variables + four_way_cardinal_direction_variables + ["o
 class BrainTreebankSubjectTrialBenchmarkDataset(Dataset):
     def __init__(self, subject, trial_id, dtype, eval_name, output_indices=False, 
                  start_neural_data_before_word_onset=START_NEURAL_DATA_BEFORE_WORD_ONSET * SAMPLING_RATE, end_neural_data_after_word_onset=END_NEURAL_DATA_AFTER_WORD_ONSET * SAMPLING_RATE,
-                 lite=True, nano=False, random_seed=NEUROPROBE_GLOBAL_RANDOM_SEED, output_dict=False):
+                 lite=True, nano=False, random_seed=NEUROPROBE_GLOBAL_RANDOM_SEED, output_dict=True):
         """
         Args:
             subject (Subject): the subject to evaluate on
@@ -88,16 +88,13 @@ class BrainTreebankSubjectTrialBenchmarkDataset(Dataset):
             nano_electrodes = NEUROPROBE_NANO_ELECTRODES[subject.subject_identifier]
             self.electrode_indices_subset = [subject.electrode_labels.index(e) for e in nano_electrodes if e in subject.electrode_labels]
             self.electrode_labels_subset = [e for e in nano_electrodes if e in subject.electrode_labels]
-        elif self.lite:
-            lite_electrodes = NEUROPROBE_LITE_ELECTRODES[subject.subject_identifier]
-            self.electrode_indices_subset = [subject.electrode_labels.index(e) for e in lite_electrodes if e in subject.electrode_labels]
-            self.electrode_labels_subset = [e for e in lite_electrodes if e in subject.electrode_labels]
             self.electrode_labels = [subject.electrode_labels[i] for i in self.electrode_indices_subset]
             subject_trial = (subject.subject_id, self.trial_id)
             assert subject_trial in NEUROPROBE_NANO_SUBJECT_TRIALS, f"Subject {subject.subject_id} trial {self.trial_id} not in NEUROPROBE_NANO_SUBJECT_TRIALS"
         elif self.lite:
             lite_electrodes = NEUROPROBE_LITE_ELECTRODES[subject.subject_identifier]
             self.electrode_indices_subset = [subject.electrode_labels.index(e) for e in lite_electrodes if e in subject.electrode_labels]
+            self.electrode_labels_subset = [e for e in lite_electrodes if e in subject.electrode_labels]
             self.electrode_labels = [subject.electrode_labels[i] for i in self.electrode_indices_subset]
             subject_trial = (subject.subject_id, self.trial_id)
             assert subject_trial in NEUROPROBE_LITE_SUBJECT_TRIALS, f"Subject {subject.subject_id} trial {self.trial_id} not in NEUROPROBE_LITE_SUBJECT_TRIALS"

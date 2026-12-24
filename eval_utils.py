@@ -186,6 +186,7 @@ def remove_line_noise(data, fs=2048, line_freq=60):
     
     # Convert back to tensor if input was a tensor
     if was_tensor:
+        filtered_data = filtered_data.copy()
         filtered_data = torch.from_numpy(filtered_data).to(device)
     
     return filtered_data

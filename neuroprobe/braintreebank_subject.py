@@ -20,6 +20,7 @@ class BrainTreebankSubject:
         self.cache = cache
         self.dtype = dtype  # Store dtype as instance variable
         self.DIVER_preprocess = DIVER_preprocess
+        print(f"DIVER preprocessed: {self.DIVER_preprocess}")
         self.forlmdb_500Hz = forlmdb_500Hz
         self.localization_data = self._load_localization_data()
         self.electrode_labels = self._get_all_electrode_names()
@@ -99,10 +100,13 @@ class BrainTreebankSubject:
             neural_data_file = os.path.join(ROOT_DIR, f'sub_{self.subject_id}_trial{trial_id:03}_preprocessed_500Hz_noclip.h5')
         else:
             if self.DIVER_preprocess:
+                print("DIVER preprocessed data loading")
                 if self.clip == 200 :
                     neural_data_file = os.path.join(ROOT_DIR, f'sub_{self.subject_id}_trial{trial_id:03}_preprocessed.h5')
                 elif self.clip == 1000 :
                     neural_data_file = os.path.join(ROOT_DIR, f'sub_{self.subject_id}_trial{trial_id:03}_preprocessed_clip1000.h5')
+                elif self.clip == 1 :
+                    neural_data_file = os.path.join(ROOT_DIR, f'sub_{self.subject_id}_trial{trial_id:03}_preprocessed_noclip.h5')
                 else:
                     raise NotImplementedError(f"Clip value : {self.clip} is not ready yet")
             else:
